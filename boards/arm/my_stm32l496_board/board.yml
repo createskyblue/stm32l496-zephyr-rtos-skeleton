@@ -1,0 +1,6 @@
+board:
+  name: my_stm32l496_board
+  full_name: Custom STM32L496RGT6 Minimal Board
+  vendor: custom
+  socs:
+    - name: stm32l496xx

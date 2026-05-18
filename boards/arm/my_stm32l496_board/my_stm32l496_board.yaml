@@ -1,0 +1,11 @@
+identifier: my_stm32l496_board
+name: Custom STM32L496RGT6 Minimal Board
+type: mcu
+arch: arm
+ram: 320
+flash: 1024
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart

@@ -1,0 +1,13 @@
+#ifndef APP_CONFIG_H
+#define APP_CONFIG_H
+
+#define LED_PERIOD_MS 500
+#define ADC_PERIOD_MS 1000
+#define I2C_SCAN_PERIOD_MS 10000
+
+#define LOGGER_STACK_SIZE 1024
+#define LED_STACK_SIZE 768
+#define ADC_STACK_SIZE 1024
+#define THREAD_PRIORITY 5
+
+#endif /* APP_CONFIG_H */
