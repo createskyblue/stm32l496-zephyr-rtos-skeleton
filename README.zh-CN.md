@@ -130,6 +130,46 @@ cmake -B build -GNinja -DBOARD=my_stm32l496_board .
 cmake --build build
 ```
 
+## VS Code CMake Tools
+
+本仓库包含一个本地 VS Code CMake Tools 配置：
+
+```text
+.vscode/settings.json
+```
+
+它会补上普通 CMake Tools 默认不知道的 Zephyr 参数：
+
+```json
+{
+  "cmake.configureArgs": [
+    "-DBOARD=my_stm32l496_board",
+    "-DZEPHYR_TOOLCHAIN_VARIANT=zephyr",
+    "-DPython3_EXECUTABLE=C:/zephyr/.venv/Scripts/python.exe"
+  ],
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "cmake.configureEnvironment": {
+    "ZEPHYR_BASE": "C:/zephyr/zephyrproject/zephyr"
+  }
+}
+```
+
+两个常见配置错误：
+
+- 缺少 `-DBOARD=my_stm32l496_board` 会报 `BOARD is not being defined`。
+- CMake 使用了错误的 Python，会在 Zephyr 执行 `scripts/list_boards.py` 时
+  报 `ModuleNotFoundError: No module named 'jsonschema'`。
+
+如果你是在一次失败配置之后修改了这些设置，请在 VS Code 里执行：
+
+```text
+CMake: Delete Cache and Reconfigure
+```
+
+`.vscode/settings.json` 里的路径是本机路径。如果你的 Zephyr workspace 不在
+`C:\zephyr`，需要同步修改 `ZEPHYR_BASE` 和 `Python3_EXECUTABLE`。
+
 ## 下载
 
 将 ST-LINK 连接到 SWDIO、SWCLK、GND、目标板电压检测脚，建议同时连接 NRST。

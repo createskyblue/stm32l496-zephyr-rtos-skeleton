@@ -13,7 +13,8 @@ zephyr-sdk-*/
 __pycache__/
 *.pyc
 
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .idea/
 *.user
 *.swp

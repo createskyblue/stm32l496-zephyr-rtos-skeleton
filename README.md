@@ -134,6 +134,47 @@ cmake -B build -GNinja -DBOARD=my_stm32l496_board .
 cmake --build build
 ```
 
+## VS Code CMake Tools
+
+This repository includes a local VS Code CMake Tools configuration:
+
+```text
+.vscode/settings.json
+```
+
+It passes the Zephyr-specific arguments that plain CMake Tools does not know by
+default:
+
+```json
+{
+  "cmake.configureArgs": [
+    "-DBOARD=my_stm32l496_board",
+    "-DZEPHYR_TOOLCHAIN_VARIANT=zephyr",
+    "-DPython3_EXECUTABLE=C:/zephyr/.venv/Scripts/python.exe"
+  ],
+  "cmake.buildDirectory": "${workspaceFolder}/build",
+  "cmake.generator": "Ninja",
+  "cmake.configureEnvironment": {
+    "ZEPHYR_BASE": "C:/zephyr/zephyrproject/zephyr"
+  }
+}
+```
+
+Two common configuration errors:
+
+- Missing `-DBOARD=my_stm32l496_board` causes `BOARD is not being defined`.
+- Using the wrong Python causes `ModuleNotFoundError: No module named
+  'jsonschema'` when Zephyr runs `scripts/list_boards.py`.
+
+If you change these settings after a failed configure, run:
+
+```text
+CMake: Delete Cache and Reconfigure
+```
+
+The paths in `.vscode/settings.json` are machine-local. Update `ZEPHYR_BASE` and
+`Python3_EXECUTABLE` if your Zephyr workspace is not under `C:\zephyr`.
+
 ## Flash
 
 Connect ST-LINK to SWDIO, SWCLK, GND, target voltage sense, and NRST if
